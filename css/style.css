@@ -447,7 +447,7 @@ button { cursor: pointer; font-family: inherit; }
    --------------------------------------------------- */
 .hero {
   position: relative;
-  background: var(--ink-950);
+  background: var(--ink-950) url('../assets/images/hero-texture.jpg') center top / cover no-repeat;
   min-height: 100svh;
   display: flex;
   align-items: center;
@@ -641,7 +641,7 @@ button { cursor: pointer; font-family: inherit; }
 /* ---------------------------------------------------
    8. SERVIZI — editorial index rows
    --------------------------------------------------- */
-.services { background: var(--paper); }
+.services { background: var(--paper) url('../assets/images/paper-grain.jpg') top left / 512px repeat; }
 
 .services__grid {
   border-top: 1px solid var(--line-strong);
@@ -781,6 +781,7 @@ button { cursor: pointer; font-family: inherit; }
   font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
   color: var(--text-strong);
   line-height: 1.6;
+  background: url('../assets/images/scales-emblem.png') right -10px top -10px / 240px auto no-repeat;
 }
 
 .about__quote::before {
@@ -865,7 +866,9 @@ button { cursor: pointer; font-family: inherit; }
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(640px 420px at 50% -10%, rgba(169,140,87,.10), transparent 65%);
+  background:
+    radial-gradient(640px 420px at 50% -10%, rgba(169,140,87,.10), transparent 65%),
+    url('../assets/images/colonnade-line.png') center 100% / min(1100px, 92%) auto no-repeat;
   pointer-events: none;
 }
 .values .container { position: relative; }
@@ -1178,7 +1181,7 @@ button { cursor: pointer; font-family: inherit; }
    14. CTA BANNER
    --------------------------------------------------- */
 .cta-banner {
-  background: var(--ink-950);
+  background: var(--ink-950) url('../assets/images/hero-texture.jpg') center 70% / cover no-repeat;
   padding: clamp(5rem, 10vw, 8rem) 0;
   text-align: center;
   position: relative;
