@@ -143,32 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ─────────────────────────────────────────────────
-     HERO AMBIENT VIDEO
-     - removed entirely if the user prefers reduced motion
-       (the static hero texture underneath takes over)
-     - fades out just before the loop point and back in
-       after it: the underlying background image equals the
-       video's first frame, so the seam is invisible
-  ───────────────────────────────────────────────── */
-  const heroVideo = document.querySelector('.hero__video');
-  if (heroVideo) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      heroVideo.closest('.hero__media')?.remove();
-    } else {
-      const FADE_WINDOW = 0.3; // seconds before loop end
-      heroVideo.addEventListener('timeupdate', () => {
-        if (!heroVideo.duration) return;
-        const remaining = heroVideo.duration - heroVideo.currentTime;
-        heroVideo.classList.toggle('is-fading', remaining < FADE_WINDOW);
-      });
-      // If autoplay is blocked, hide the video: the poster/bg is identical
-      heroVideo.play?.()?.catch?.(() => {
-        heroVideo.closest('.hero__media')?.remove();
-      });
-    }
-  }
-
-  /* ─────────────────────────────────────────────────
      CONTACT FORM feedback
   ───────────────────────────────────────────────── */
   const form = document.querySelector('.contact-form form');
