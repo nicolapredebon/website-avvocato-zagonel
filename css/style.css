@@ -455,11 +455,38 @@ button { cursor: pointer; font-family: inherit; }
   overflow: hidden;
 }
 
+/* ambient video layer (sits between bg texture and overlays) */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 1;
+  transition: opacity .3s ease;
+}
+
+/* JS toggles this near the loop point: fades to the identical
+   static hero texture underneath, masking the loop seam */
+.hero__video.is-fading { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__video { display: none; }
+}
+
 /* faint vertical hairline grid */
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
   background-image: linear-gradient(90deg, rgba(240,238,232,.045) 1px, transparent 1px);
   background-size: 25% 100%;
   pointer-events: none;
@@ -470,13 +497,14 @@ button { cursor: pointer; font-family: inherit; }
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
     radial-gradient(720px 540px at 82% 12%, rgba(169,140,87,.14), transparent 65%),
     radial-gradient(560px 480px at 8% 95%, rgba(34,48,67,.55), transparent 70%);
   pointer-events: none;
 }
 
-.hero .container { position: relative; z-index: 1; }
+.hero .container { position: relative; z-index: 2; }
 
 .hero__inner {
   display: grid;
@@ -796,6 +824,31 @@ button { cursor: pointer; font-family: inherit; }
 }
 
 .about__text .btn { margin-top: 12px; }
+
+/* Figura editoriale — studio */
+.about__figure {
+  position: relative;
+  margin-bottom: 28px;
+  border: 1px solid var(--line);
+}
+
+.about__figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 72%;
+}
+
+/* bronze corner mark, echoes the hero panel */
+.about__figure::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 44px; height: 44px;
+  border-bottom: 2px solid var(--bronze);
+  border-right: 2px solid var(--bronze);
+}
 
 /* Timeline — formazione */
 .timeline {
@@ -1181,7 +1234,7 @@ button { cursor: pointer; font-family: inherit; }
    14. CTA BANNER
    --------------------------------------------------- */
 .cta-banner {
-  background: var(--ink-950) url('../assets/images/hero-texture.jpg') center 70% / cover no-repeat;
+  background: var(--ink-950) url('../assets/images/cta-colonnade.jpg') center / cover no-repeat;
   padding: clamp(5rem, 10vw, 8rem) 0;
   text-align: center;
   position: relative;
@@ -1194,8 +1247,9 @@ button { cursor: pointer; font-family: inherit; }
   inset: 0;
   background:
     radial-gradient(720px 480px at 50% 120%, rgba(169,140,87,.16), transparent 65%),
-    linear-gradient(90deg, rgba(240,238,232,.04) 1px, transparent 1px);
-  background-size: auto, 25% 100%;
+    linear-gradient(90deg, rgba(240,238,232,.04) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 90% at 50% 50%, rgba(8,13,22,.55), rgba(8,13,22,.25) 100%);
+  background-size: auto, 25% 100%, auto;
   pointer-events: none;
 }
 
