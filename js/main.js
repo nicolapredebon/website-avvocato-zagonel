@@ -4,18 +4,50 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   /* ─────────────────────────────────────────────────
      NAVBAR: sticky background on scroll
+     + scroll progress bar + hero parallax (rAF-batched)
   ───────────────────────────────────────────────── */
   const header = document.querySelector('.header');
 
-  const handleScroll = () => {
-    if (window.scrollY > 80) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
+  // Thin gold reading-progress bar (decorative)
+  const progressBar = document.createElement('div');
+  progressBar.className = 'scroll-progress';
+  progressBar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progressBar);
+
+  // Hero parallax targets (transform-only, GPU-composited)
+  const heroAurora = document.querySelector('.hero__aurora');
+  const heroInner = document.querySelector('.hero__inner');
+  const hero = document.querySelector('.hero');
+
+  let ticking = false;
+
+  const paint = () => {
+    ticking = false;
+    const y = window.scrollY;
+
+    header.classList.toggle('scrolled', y > 80);
+
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+
+    // Parallax: only while hero is in view, never with reduced motion
+    if (!prefersReducedMotion.matches && hero && y < hero.offsetHeight) {
+      if (heroAurora) heroAurora.style.transform = `translate3d(0, ${y * 0.22}px, 0)`;
+      if (heroInner) heroInner.style.transform = `translate3d(0, ${y * 0.08}px, 0)`;
     }
+
     updateActiveLink();
+  };
+
+  const handleScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(paint);
+    }
   };
 
   window.addEventListener('scroll', handleScroll, { passive: true });
@@ -137,8 +169,13 @@ document.addEventListener('DOMContentLoaded', () => {
     { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
   );
 
-  fadeEls.forEach((el, i) => {
-    el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+  // Stagger within each section (not globally) for a coherent cascade
+  const staggerGroups = new Map();
+  fadeEls.forEach(el => {
+    const group = el.closest('section') || document.body;
+    const idx = staggerGroups.get(group) || 0;
+    staggerGroups.set(group, idx + 1);
+    el.style.transitionDelay = `${Math.min(idx, 5) * 0.09}s`;
     observer.observe(el);
   });
 
@@ -170,5 +207,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  /* Initial paint (runs after all declarations above) */
+  paint();
 
 });
