@@ -1991,6 +1991,45 @@ a, button { touch-action: manipulation; }
 }
 
 /* ---------------------------------------------------
+   17b. WHATSAPP WIDGET (floating)
+   --------------------------------------------------- */
+.whatsapp-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ink-900);
+  border: 1px solid var(--oro-line);
+  color: #3CD371;
+  box-shadow: 0 10px 30px -8px rgba(6, 9, 15, .5);
+  transition: transform var(--dur) var(--ease-spring),
+              box-shadow var(--dur) var(--ease-out),
+              border-color var(--transition);
+}
+.whatsapp-widget:hover,
+.whatsapp-widget:focus-visible {
+  transform: translateY(-3px) scale(1.05);
+  border-color: var(--oro-line);
+  box-shadow: 0 16px 36px -8px rgba(6, 9, 15, .6);
+  color: #4EE585;
+}
+
+@media (max-width: 640px) {
+  .whatsapp-widget {
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* ---------------------------------------------------
    18. RESPONSIVE
    --------------------------------------------------- */
 @media (max-width: 1380px) {
