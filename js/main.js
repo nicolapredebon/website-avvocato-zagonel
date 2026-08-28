@@ -179,35 +179,6 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(el);
   });
 
-  /* ─────────────────────────────────────────────────
-     CONTACT FORM feedback
-  ───────────────────────────────────────────────── */
-  const form = document.querySelector('.contact-form form');
-  if (form) {
-    form.addEventListener('submit', async e => {
-      const btn = form.querySelector('.form-submit');
-      const originalText = btn.textContent;
-      btn.textContent = 'Invio in corso…';
-      btn.disabled = true;
-
-      // Formspree handles the POST; we just reset UI after redirect/response
-      // If using AJAX mode (fetch), intercept here:
-      if (form.action.includes('YOUR_FORMSPREE_ID')) {
-        e.preventDefault();
-        setTimeout(() => {
-          btn.textContent = '✓ Messaggio inviato!';
-          btn.style.background = '#16A34A';
-          form.reset();
-          setTimeout(() => {
-            btn.textContent = originalText;
-            btn.style.background = '';
-            btn.disabled = false;
-          }, 4000);
-        }, 800);
-      }
-    });
-  }
-
   /* Initial paint (runs after all declarations above) */
   paint();
 
